@@ -1,0 +1,34 @@
+seed: 1337
+device: "cuda"
+
+data:
+  mimic_root: "/path/to/mimic-iv"
+  cache_dir: "artifacts/cache"
+  max_seq_len: 512
+  min_events_per_patient: 1
+  split:
+    val_ratio: 0.1
+    test_ratio: 0.1
+
+tokenizer:
+  vocab_min_freq: 1
+  special_tokens:
+    pad: "[PAD]"
+    unk: "[UNK]"
+    mask: "[MASK]"
+
+model:
+  dim: 128
+  num_layers: 4
+  num_heads: 4
+  dropout: 0.1
+  curvature: 1.0
+
+train:
+  batch_size: 32
+  lr: 1.0e-4
+  num_epochs: 1
+  log_every: 50
+  save_dir: "artifacts/checkpoints"
+
+
