@@ -3,7 +3,7 @@ from __future__ import annotations
 from dataclasses import asdict
 from typing import Any, Dict
 
-from .schema import AppConfig, DataConfig, ModelConfig, SplitConfig, TokenizerConfig, TrainConfig
+from .schema import AppConfig, DataConfig, ModelConfig, SplitConfig, TokenizerConfig, TrainConfig, SpecialTokens
 
 
 def load_config(path: str) -> AppConfig:
@@ -30,11 +30,24 @@ def load_config(path: str) -> AppConfig:
         max_seq_len=int(data_raw.get("max_seq_len", 512)),
         min_events_per_patient=int(data_raw.get("min_events_per_patient", 1)),
         split=split,
+        ehr_tables=list(data_raw.get("ehr_tables", []) or []),
+        pyhealth_dev=bool(data_raw.get("pyhealth_dev", False)),
+        num_workers=int(data_raw.get("num_workers", 1)),
+        max_patients=data_raw.get("max_patients", None),
     )
 
     tok_raw = raw.get("tokenizer", {}) or {}
+    st_raw = tok_raw.get("special_tokens", {}) or {}
+    special_tokens = SpecialTokens(
+        pad=str(st_raw.get("pad", "[PAD]")),
+        unk=str(st_raw.get("unk", "[UNK]")),
+        mask=str(st_raw.get("mask", "[MASK]")),
+        cls=str(st_raw.get("cls", "[CLS]")),
+        visit=str(st_raw.get("visit", "[VISIT]")),
+    )
     tokenizer = TokenizerConfig(
         vocab_min_freq=int(tok_raw.get("vocab_min_freq", 1)),
+        special_tokens=special_tokens,
     )
 
     model_raw = raw.get("model", {}) or {}
@@ -44,6 +57,7 @@ def load_config(path: str) -> AppConfig:
         num_heads=int(model_raw.get("num_heads", 4)),
         dropout=float(model_raw.get("dropout", 0.1)),
         curvature=float(model_raw.get("curvature", 1.0)),
+        pooling=str(model_raw.get("pooling", "cls")),
     )
 
     train_raw = raw.get("train", {}) or {}
@@ -53,6 +67,7 @@ def load_config(path: str) -> AppConfig:
         num_epochs=int(train_raw.get("num_epochs", 1)),
         log_every=int(train_raw.get("log_every", 50)),
         save_dir=str(train_raw.get("save_dir", "artifacts/checkpoints")),
+        weight_decay=float(train_raw.get("weight_decay", 0.0)),
     )
 
     cfg = AppConfig(

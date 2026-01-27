@@ -15,6 +15,7 @@ __all__ = [
     "PatientSequence",
     "PatientSequenceBuilder",
     "MIMICSequenceDataset",
+    "PyHealthMIMIC4InHospitalMortalityDataset",
     "collate_batch",
     "patient_splits",
 ]
@@ -32,6 +33,8 @@ def __getattr__(name: str) -> Any:
         return getattr(mod, name)
     if name == "MIMICSequenceDataset":
         return import_module(".dataset", __name__).MIMICSequenceDataset
+    if name == "PyHealthMIMIC4InHospitalMortalityDataset":
+        return import_module(".pyhealth_dataset", __name__).PyHealthMIMIC4InHospitalMortalityDataset
     if name == "collate_batch":
         return import_module(".collate", __name__).collate_batch
     if name == "patient_splits":

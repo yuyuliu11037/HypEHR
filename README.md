@@ -1,40 +1,35 @@
 # HypEHR
-
-Hyperbolic (Lorentz/hyperboloid) Transformer for patient sequence modeling in **PyTorch**.
-
 ## Setup
 
 - Python: 3.10+
 
-Create a venv and install deps:
+Create a Conda environment and install deps:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
+conda create -n hypehr python=3.10 -y
+conda activate hypehr
 pip install -r requirements.txt
 pip install -e .
 ```
 
-The loader is designed so you can map local file names into the expected schema in `src/mimic_hyper/data/mimic_iv_schema.py`.
-
 ## Commands (CLI)
 
-Preprocess (build vocab / cached sequences):
+Preprocess:
 
 ```bash
-python -m mimic_hyper.cli.preprocess --config configs/mimiciv_masked_lorentz.yaml
+python -m mimic_hyper.cli.preprocess
 ```
 
 Train:
 
 ```bash
-python -m mimic_hyper.cli.train --config configs/mimiciv_masked_lorentz.yaml
+python -m mimic_hyper.cli.train
 ```
 
 Evaluate:
 
 ```bash
-python -m mimic_hyper.cli.evaluate --config configs/mimiciv_masked_lorentz.yaml
+python -m mimic_hyper.cli.evaluate
 ```
 
 

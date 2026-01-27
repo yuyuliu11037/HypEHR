@@ -4,6 +4,12 @@ from importlib import import_module
 from typing import Any
 
 __all__ = [
+    "HelmDEncoder",
+    "HelmDEncoderConfig",
+    "HelmDMortalityModel",
+    "HelmDMortalityModelConfig",
+    "MortalityHead",
+    "MortalityHeadConfig",
     "HyperbolicTokenEmbedding",
     "HyperbolicMultiheadAttention",
     "HyperbolicTransformerEncoder",
@@ -13,6 +19,15 @@ __all__ = [
 
 
 def __getattr__(name: str) -> Any:
+    if name in {"HelmDEncoder", "HelmDEncoderConfig"}:
+        mod = import_module(".helm_d_encoder", __name__)
+        return getattr(mod, name)
+    if name in {"HelmDMortalityModel", "HelmDMortalityModelConfig"}:
+        mod = import_module(".mortality_model", __name__)
+        return getattr(mod, name)
+    if name in {"MortalityHead", "MortalityHeadConfig"}:
+        mod = import_module(".heads", __name__)
+        return getattr(mod, name)
     if name == "HyperbolicTokenEmbedding":
         return import_module(".embeddings", __name__).HyperbolicTokenEmbedding
     if name == "HyperbolicMultiheadAttention":

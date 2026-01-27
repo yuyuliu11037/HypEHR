@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Dict, Optional
+from typing import Dict, List, Optional
 
 
 @dataclass(frozen=True)
@@ -17,6 +17,11 @@ class DataConfig:
     max_seq_len: int = 512
     min_events_per_patient: int = 1
     split: SplitConfig = field(default_factory=SplitConfig)
+    # PyHealth integration
+    ehr_tables: List[str] = field(default_factory=list)
+    pyhealth_dev: bool = False
+    num_workers: int = 1
+    max_patients: Optional[int] = None
 
 
 @dataclass(frozen=True)
@@ -24,6 +29,8 @@ class SpecialTokens:
     pad: str = "[PAD]"
     unk: str = "[UNK]"
     mask: str = "[MASK]"
+    cls: str = "[CLS]"
+    visit: str = "[VISIT]"
 
 
 @dataclass(frozen=True)
@@ -39,6 +46,7 @@ class ModelConfig:
     num_heads: int = 4
     dropout: float = 0.1
     curvature: float = 1.0
+    pooling: str = "cls"
 
 
 @dataclass(frozen=True)
@@ -48,6 +56,7 @@ class TrainConfig:
     num_epochs: int = 1
     log_every: int = 50
     save_dir: str = "artifacts/checkpoints"
+    weight_decay: float = 0.0
 
 
 @dataclass(frozen=True)
